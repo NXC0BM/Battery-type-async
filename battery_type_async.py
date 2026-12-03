@@ -6,7 +6,7 @@ import os
 import urllib.request
 import urllib.error
 
-API = os.environ.get('BATTERY_TYPE_API_URL', 'http://127.0.0.1:53000/api')
+API = os.environ.get('BATTERY_TYPE_API_URL', 'http://127.0.0.1:5400/api')
 KEY = os.environ.get('BATTERY_TYPE_ASYNC_KEY', 'battery8')
 DELAY = float(os.environ.get('BATTERY_TYPE_ROTATION_DELAY', '7'))
 if not 5 <= DELAY <= 10:
@@ -67,8 +67,8 @@ async def handle(reader, writer):
     await writer.wait_closed()
 
 async def main():
-    server = await asyncio.start_server(handle, os.environ.get('HOST', '127.0.0.1'), int(os.environ.get('PORT', '53002')), limit=8192)
-    print('battery_type asyncio :53002', flush=True)
+    server = await asyncio.start_server(handle, os.environ.get('HOST', '127.0.0.1'), int(os.environ.get('PORT', '5402')), limit=8192)
+    print('battery_type asyncio :5402', flush=True)
     async with server:
         await server.serve_forever()
 
